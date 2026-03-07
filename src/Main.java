@@ -1,12 +1,8 @@
 import java.util.Scanner;
-
 public class Main {
-
-    // Scanner global para usarlo en todo el programa
     static Scanner sc = new Scanner(System.in);
-
+   
     public static void main(String[] args) {
-
         int opcion;
 
         do {
@@ -24,7 +20,7 @@ public class Main {
             switch(opcion){
 
                 case 1: ejercicio1(); break;
-     
+                case 2: ejercicio2(); break;
                 case 0: System.out.println("Sale del programa"); break;
                 default: System.out.println("Opcion incorrecta");
             }
@@ -32,8 +28,6 @@ public class Main {
         } while(opcion != 0);
 
     }
-
-    //Ejercicio 1 - n numero genera tabla de multiplicar del 1 al 10
     public static void ejercicio1(){
 
         System.out.print("Ingrese un numero entre 1 y 12: ");
@@ -45,7 +39,34 @@ public class Main {
 
                 System.out.println(n + " x " + i + " = " + (n * i));
 
+            	}
+        	}
+    	}
+    public static void ejercicio2(){
+
+    	System.out.print("Ingrese un numero: ");
+    	int n = sc.nextInt();
+
+    	boolean esPrimo = true;
+
+    	if(n <= 1){
+    		esPrimo = false;
+    	}else{
+
+        for(int i = 2; i < n; i++){
+
+            if(n % i == 0){
+                esPrimo = false;
+                break;
             }
         }
     }
+
+    if(esPrimo)
+        System.out.println("El numero es primo");
+    else
+        System.out.println("El numero no es primo");
+
     }
+
+}
